@@ -1,0 +1,89 @@
+# JSpecter configuration file (YAML).
+#
+# Usage: jspecter scan --config jspecter.yaml -d example.com
+# Precedence: built-in defaults < this file < CLI flags.
+# A flag not listed here keeps its default; any flag given on the command
+# line overrides the value in this file.
+#
+# Secret API keys are read from the environment, never from this file:
+#   URLSCAN_API_KEY, OTX_API_KEY, GITHUB_TOKEN
+
+input:
+  # domain: example.com          # -d
+  # list: domains.txt            # -l
+  # stdin: true                  # --stdin
+  # scope: scope.txt             # --scope
+  # exclude_scope: out_of_scope.txt
+  # js_list: js_urls.txt         # --js-list
+  # local_dir: ./js-dump/        # --local-dir
+
+mode:
+  mode: normal                   # quick | normal | deep
+  # tools: [gau, katana, jsluice]  # run only these wrappers
+  # skip: [gospider]              # run everything except these
+  # native_only: true             # zero external tools
+  # resume: 20260101-150405-ab12cd34
+
+collection:
+  # no_wayback: false
+  # no_commoncrawl: false
+  # no_otx: false
+  # no_urlscan: false
+  # subdomains: false
+  # since: 2023
+  max_urls: 100000
+
+crawling:
+  # crawl: true
+  depth: 3
+  # headless: true
+  # no_chunks: true
+  # no_sourcemaps: true
+  # js_in_html: true
+
+request:
+  headers:                       # repeatable "K: V"
+    - "Authorization: Bearer <token>"   # example only; use your own headers
+  # cookie: "session=abc123"
+  # auth_file: auth.json
+  # user_agent: "Mozilla/5.0 (compatible; JSpecter/1.0)"
+  # proxy: http://127.0.0.1:8080
+  timeout: 15
+  retries: 2
+  # follow_redirects: true
+  # insecure: true
+
+performance:
+  threads: 20
+  rate: 10                       # requests per second
+  # delay: 250                   # ms between requests
+  max_size: 10                   # MB, skip larger JS bodies
+
+filtering:
+  # allowlist: vendor_allowlist.txt
+  # no_vendor_filter: true
+  ext: [js, mjs, map]
+  min_confidence: low            # low | medium | high
+
+extraction:
+  extract: [all]                 # or [endpoints, params, secrets, domains, buckets, sinks, graphql]
+  # rules: ./custom-rules/
+  # rules_only: [aws-access-key, stripe-live-key]
+  # no_ast: true
+  beautify: true
+
+validation:
+  verify: false                  # safe read-only key checks; check program rules before enabling
+  # probe: true                  # read-only endpoint probing
+  entropy: 3.5
+  show_secrets: false            # findings are masked unless true
+
+output:
+  out: ./jspecter-output
+  format: [jsonl, html, txt]
+  # export: [endpoints, params, domains, secrets]
+  # save_js: true
+  # keep_versions: true
+  # notify: https://hooks.slack.com/services/...
+  # silent: true                 # pipe-safe: findings only
+  # no_color: true
